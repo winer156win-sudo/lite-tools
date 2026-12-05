@@ -2,7 +2,7 @@ import time
 import datetime
 import math
 
-#V1.0.0.1
+#V1.0.0.2
 def get_time():
     return time.time()
 
