@@ -122,6 +122,15 @@ def get_time_end_of_day():
     d = datetime.datetime.now()
     return datetime.datetime(d.year, d.month, d.day, 23, 59, 59, 999999)
 
+def Get_Uptime():
+    if os.name == 'nt':  
+        import time
+        return time.time() - os.stat('C:\\').st_ctime
+    elif os.name == 'posix': 
+        with open('/proc/uptime', 'r') as f:
+            uptime_seconds = float(f.readline().split()[0])
+            return uptime_seconds
+
 def timestamp_to_datetime(ts):
     return datetime.datetime.fromtimestamp(ts)
 
